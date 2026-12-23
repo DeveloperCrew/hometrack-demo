@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Plus, Send } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { CardTabs, MetricsCard, type Metric } from "@/components/ui/MetricsCard";
-import { CustomDates, DurationFilter } from "@/components/ui/DurationFilter";
+import { DurationFilter } from "@/components/ui/DurationFilter";
 import { useDuration } from "@/hooks/useDuration";
 import { inSpan } from "@/lib/duration";
 import { PageHeading } from "@/components/layout/PageHeading";
@@ -90,7 +90,6 @@ export function QuotationList() {
           metrics={metrics}
           tabs={<CardTabs label="Quotation status" value={tab} onChange={setTab} items={QUOTATION_TABS.map((t) => ({ id: t.id, label: t.label, count: countOf(t.id) }))} />}
           filters={<DurationFilter d={d} />}
-          below={d.id === "custom" ? <CustomDates d={d} /> : undefined}
         />
       )}
       {!loading && <RecentQuotations items={scoped} tab={tab} onBulkStatus={async (ids, status) => { await Promise.all(ids.map((id) => setStatus(id, status))); }} onView={(q) => setViewingId(q.id)} onStatusChange={changeStatus} />}

@@ -15,7 +15,7 @@
 .from { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--accent-bg); box-shadow: none; }
 .from .lead { margin: 2px 0 0; }
 .fromPick { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.select { height: 40px; min-width: 280px; max-width: 100%; font: inherit; font-size: 13px; font-weight: 600; padding: 0 12px; border: 1px solid #f3cdbd; border-radius: var(--radius-md); background: var(--surface); color: var(--ink); }
+.picker { width: 320px; max-width: 100%; }
 
 .scroll { overflow-x: auto; }
 .items { width: 100%; border-collapse: collapse; min-width: 640px; }
@@ -44,7 +44,7 @@
 .quick button:disabled { opacity: 0.4; cursor: default; }
 
 @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
-@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .select { min-width: 0; width: 100%; } }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .picker { width: 100%; } }
 
 /* Edit mode */
 .topRight { display: flex; align-items: center; gap: 12px; }

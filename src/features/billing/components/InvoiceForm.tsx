@@ -1,5 +1,6 @@
 "use client";
 
+import { Select, toOptions } from "@/components/ui/Select";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Info, Minus, Plus, Save, Trash2, X } from "lucide-react";
@@ -150,13 +151,11 @@ export function InvoiceForm() {
                 <p className={styles.lead}>{picked && picked.status !== "accepted" ? `${quoteLabel(picked)} is ${picked.status}. It will be marked Accepted when you save this bill.` : "Copies the customer, items and discount. You can still change anything."}</p>
               </div>
               <div className={styles.fromPick}>
-                <select aria-label="Quotation to bill" className={styles.select} value={draft.quotationId ?? ""} onChange={(e) => { const q = ready.find((r) => r.id === e.target.value); if (q) change(fromQuotation(q)); }}>
-                  <option value="">Choose a quotation</option>
-                  {BILLABLE.map(({ status, label }) => {
-                    const group = ready.filter((q) => q.status === status);
-                    return group.length > 0 && <optgroup key={status} label={label}>{group.map((q) => <option key={q.id} value={q.id}>{quoteLabel(q)}, {q.customer}, {formatCurrency(grandTotal(q))}</option>)}</optgroup>;
-                  })}
-                </select>
+                <div className={styles.picker}>
+                  <Select label="Quotation to bill" placeholder="Choose a quotation" value={draft.quotationId ?? ""}
+                    onChange={(id) => { const q = ready.find((r) => r.id === id); if (q) change(fromQuotation(q)); }}
+                    options={BILLABLE.flatMap(({ status, label }) => ready.filter((q) => q.status === status).map((q) => ({ value: q.id, label: `${quoteLabel(q)}, ${q.customer}`, hint: formatCurrency(grandTotal(q)), group: label })))} />
+                </div>
                 {draft.quotationId && <Button variant="ghost" onClick={() => setDraft({ ...applyDefaults(emptyDraft(), settingsService.get()), paymentDetails: draft.paymentDetails })}><X size={15} /> Clear</Button>}
               </div>
             </section>
@@ -167,8 +166,8 @@ export function InvoiceForm() {
             <p className={styles.lead}>Only the name is required. Contact details print under “Bill to”.</p>
             <div className={styles.grid}>
               <div className={styles.full}>
-                <TextField label="Customer or company name" list="invoice-customers" value={draft.customer} onChange={(e) => change({ customer: e.target.value })} placeholder="e.g. Keerthi Nagar Residency" autoFocus />
-                <datalist id="invoice-customers">{[...new Set([...invoices.map((i) => i.customer), ...quotes.map((q) => q.customer)])].map((c) => <option key={c} value={c} />)}</datalist>
+                <Select editable showLabel label="Customer or company name" value={draft.customer} onChange={(customer) => change({ customer })} inputProps={{ placeholder: "e.g. Keerthi Nagar Residency", autoFocus: true }}
+                  options={toOptions([...new Set([...invoices.map((i) => i.customer), ...quotes.map((q) => q.customer)].filter(Boolean))])} />
               </div>
               <TextField label="Phone" value={draft.phone} onChange={(e) => change({ phone: e.target.value })} inputMode="tel" />
               <TextField label="Email" type="email" value={draft.email} onChange={(e) => change({ email: e.target.value })} />

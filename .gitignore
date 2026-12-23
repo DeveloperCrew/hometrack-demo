@@ -1,6 +1,25 @@
-node_modules
-.next
-.env*.local
+# Dependencies and build output
+node_modules/
+.next/
+out/
 *.tsbuildinfo
 next-env.d.ts
+
+# Secrets
+.env
+.env*.local
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Your business backups (contain customer data)
+hometrack-backup-*.json
+
+# Hosting and tool files
 .vercel
+.firebase/
+
+# Logs, archives and system files
+*.log
+*.zip
+.DS_Store
+Thumbs.db

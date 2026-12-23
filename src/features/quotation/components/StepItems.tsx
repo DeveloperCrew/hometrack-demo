@@ -1,3 +1,4 @@
+import { Select } from "@/components/ui/Select";
 import { useState } from "react";
 import { Lock, Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -49,7 +50,8 @@ export function StepItems({ draft, onChange, suggestions = [], bare }: StepProps
           <tbody>
             {draft.items.map((i) => (
               <tr key={i.id}>
-                <td><input className={styles.cell} aria-label="Item name" list="known-items" value={i.name} placeholder="e.g. 2 MP IP Camera" autoFocus={i.id === focusId} onChange={(e) => rename(i, e.target.value)} /></td>
+                <td><Select editable label="Item name" className={styles.cell} value={i.name} onChange={(name) => rename(i, name)} inputProps={{ placeholder: "e.g. 2 MP IP Camera", autoFocus: i.id === focusId }}
+                  options={suggestions.map((k) => ({ value: k.name, label: k.name, hint: `₹${formatAmount(k.unitPrice)}` }))} /></td>
                 <td><input className={`${styles.cell} ${styles.right}`} aria-label="Unit price" type="number" min={0} value={i.unitPrice || ""} onChange={(e) => update(i.id, { unitPrice: Number(e.target.value) })} /></td>
                 {showCost && <td><input className={`${styles.cell} ${styles.right}`} aria-label="Buying price (private)" type="number" min={0} value={i.costPrice ?? ""} onChange={(e) => update(i.id, { costPrice: e.target.value === "" ? undefined : Number(e.target.value) })} /></td>}
                 <td>
@@ -66,7 +68,6 @@ export function StepItems({ draft, onChange, suggestions = [], bare }: StepProps
             ))}
           </tbody>
         </table>
-        <datalist id="known-items">{suggestions.map((k) => <option key={k.name} value={k.name}>{`₹${formatAmount(k.unitPrice)}`}</option>)}</datalist>
       </div>
 
       <div className={styles.tools}>

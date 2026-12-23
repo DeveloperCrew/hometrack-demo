@@ -2,7 +2,7 @@
 
 import { useDashboardData } from "@/hooks/useDashboardData";
 import { FollowUps } from "./FollowUps";
-import { NextAction } from "./NextAction";
+import { SiteVisits } from "./SiteVisits";
 import { Plus } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageHeading } from "@/components/layout/PageHeading";
@@ -14,7 +14,7 @@ import { StatCards } from "./StatCards";
 import styles from "./DashboardView.module.css";
 
 export function DashboardView() {
-  const { loading, all, stats, money, today, monthly, recentBills, paymentFollowUps, followUps, nextAction, setStatus } = useDashboardData();
+  const { loading, all, stats, money, today, monthly, recentBills, paymentFollowUps, followUps, setStatus } = useDashboardData();
 
   return (
     <>
@@ -34,7 +34,7 @@ export function DashboardView() {
               <RecentBills items={recentBills} today={today} />
             </div>
             <div className={styles.side}>
-              <NextAction quotation={nextAction} />
+              <SiteVisits />
               <PaymentFollowUps items={paymentFollowUps} today={today} />
               <RevenueChart data={monthly} />
               <FollowUps items={followUps} />

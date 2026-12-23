@@ -1,0 +1,25 @@
+.root { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pillRoot { display: inline-flex; }
+.label { font-size: 12.5px; font-weight: 700; }
+.anchor { display: flex; min-width: 0; }
+.trigger, .input { width: 100%; min-height: 38px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-muted); font: inherit; font-size: 13px; color: var(--ink); padding: 8px 10px; }
+.trigger { display: flex; align-items: center; gap: 8px; text-align: left; }
+.trigger:hover { border-color: #dcdfe5; }
+.input:focus { outline: 2px solid var(--info); background: var(--surface); }
+.text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chevron { flex: none; opacity: 0.6; }
+.pill { display: inline-flex; align-items: center; gap: 6px; min-width: 142px; border: 0; border-radius: 999px; padding: 5px 9px 5px 10px; background: var(--neutral-bg); color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 700; text-align: left; }
+.menu { position: fixed; top: 0; left: 0; z-index: 70; margin: 0; padding: 6px; overflow-y: auto; list-style: none; background: var(--surface); border-radius: var(--radius-md); box-shadow: 0 0 0 1px rgb(20 23 30 / 6%), 0 14px 36px rgb(20 23 30 / 16%); font-size: 13px; color: var(--ink); }
+.option { cursor: pointer; }
+.row { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: var(--radius-sm); }
+.option[data-active="true"] .row { background: var(--surface-muted); }
+.option[aria-selected="true"] .row { font-weight: 700; }
+.group { display: block; padding: 8px 9px 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-faint); }
+.name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.name small { font-size: 11.5px; font-weight: 500; color: var(--ink-faint); }
+.icon { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--neutral-bg); }
+.tick { flex: none; color: var(--ok); }
+.info { background: var(--info-bg); color: var(--info); }
+.warn { background: var(--warn-bg); color: var(--warn); }
+.ok { background: var(--ok-bg); color: var(--ok); }
+.bad { background: var(--bad-bg); color: var(--bad); }

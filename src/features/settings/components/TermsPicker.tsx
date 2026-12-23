@@ -1,5 +1,6 @@
 "use client";
 
+import { Select } from "@/components/ui/Select";
 import { useState } from "react";
 import { useSettings } from "@/hooks/useSettings";
 import { Button } from "@/components/ui/Button";
@@ -20,13 +21,9 @@ export function TermsPicker({ kind, onReplace, onAdd }: Props) {
   const chosen = sets.find((t) => t.id === id);
   return (
     <div className={styles.row}>
-      <label className={styles.pick}>
-        <span>Saved terms</span>
-        <select value={id} onChange={(e) => setId(e.target.value)}>
-          <option value="">Choose a set…</option>
-          {sets.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-        </select>
-      </label>
+      <div className={styles.pick}>
+        <Select showLabel label="Saved terms" placeholder="Choose a set…" value={id} onChange={setId} options={sets.map((t) => ({ value: t.id, label: t.name }))} />
+      </div>
       <Button variant="ghost" disabled={!chosen} onClick={() => chosen && onReplace(chosen.lines)}>Replace</Button>
       <Button variant="ghost" disabled={!chosen} onClick={() => chosen && onAdd(chosen.lines)}>Add</Button>
     </div>

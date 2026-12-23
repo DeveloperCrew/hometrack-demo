@@ -109,7 +109,7 @@ export const settingsService = {
   },
 };
 
-const DATA_KEYS = ["quotations", "invoices", "settings"] as const;
+const DATA_KEYS = ["quotations", "invoices", "leads", "settings"] as const;
 
 /** Everything the app stores, as one JSON string, for backup. */
 export function exportBackup(): string {

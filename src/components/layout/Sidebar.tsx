@@ -6,7 +6,7 @@ import { Fragment } from "react";
 import { NAV_ITEMS, type NavItem } from "@/config/navigation";
 import styles from "./Sidebar.module.css";
 
-export function Sidebar() {
+export function Sidebar({ employee }: { employee: boolean }) {
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -19,9 +19,10 @@ export function Sidebar() {
     </li>
   );
 
+  const items = NAV_ITEMS.filter((i) => !(employee && i.adminOnly));
   // Items keep their order; a section label appears wherever the group changes.
-  const main = NAV_ITEMS.filter((i) => !i.bottom);
-  const bottom = NAV_ITEMS.filter((i) => i.bottom);
+  const main = items.filter((i) => !i.bottom);
+  const bottom = items.filter((i) => i.bottom);
 
   return (
     <aside className={styles.sidebar} data-print-hide>

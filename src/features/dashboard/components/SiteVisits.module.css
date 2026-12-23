@@ -1,0 +1,17 @@
+.card { background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 16px 18px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.head h2 { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
+.head a { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.head a:hover { color: var(--ink); }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.list li:last-child { padding-bottom: 0; }
+.when { display: flex; flex-direction: column; align-items: center; flex: none; width: 82px; padding: 6px 4px; border-radius: var(--radius-md); background: var(--surface-muted); }
+.today { background: var(--accent-bg); color: var(--accent); }
+.when strong { font-size: 12.5px; }
+.when small { font-size: 11px; }
+.who { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.who strong, .who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who strong { font-size: 13.5px; }
+.who small, .empty { color: var(--ink-faint); font-size: 12px; }
+.call { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ok-bg); color: var(--ok); }

@@ -1,3 +1,4 @@
+import { Select, toOptions } from "@/components/ui/Select";
 import { TextArea, TextField } from "@/components/ui/Field";
 import { formatDate } from "@/lib/format";
 import type { Quotation } from "@/types/quotation";
@@ -25,8 +26,8 @@ export function StepCustomer({ draft, onChange, known = [], bare }: StepProps & 
       </>}
       <div className={styles.grid}>
         <div className={styles.full}>
-          <TextField label="Customer or company name" list="known-customers" value={draft.customer} onChange={(e) => pickCustomer(e.target.value)} placeholder="e.g. Keerthi Nagar Residency" autoFocus />
-          <datalist id="known-customers">{known.map((q) => <option key={q.customer} value={q.customer} />)}</datalist>
+          <Select editable showLabel label="Customer or company name" value={draft.customer} onChange={pickCustomer} inputProps={{ placeholder: "e.g. Keerthi Nagar Residency", autoFocus: true }}
+            options={toOptions([...new Set(known.map((q) => q.customer).filter(Boolean))])} />
         </div>
         <TextField label="Phone" value={draft.phone} onChange={(e) => onChange({ phone: e.target.value })} inputMode="tel" />
         <TextField label="Email" type="email" value={draft.email} onChange={(e) => onChange({ email: e.target.value })} />

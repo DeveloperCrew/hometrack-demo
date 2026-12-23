@@ -10,7 +10,7 @@ import { useSelection } from "@/hooks/useSelection";
 import { downloadCsv } from "@/lib/csv";
 import { invoicesToCsv } from "@/features/reports/compute";
 import { CardTabs, MetricsCard } from "@/components/ui/MetricsCard";
-import { CustomDates, DurationFilter } from "@/components/ui/DurationFilter";
+import { DurationFilter } from "@/components/ui/DurationFilter";
 import { useDuration } from "@/hooks/useDuration";
 import { inSpan } from "@/lib/duration";
 import { PageHeading } from "@/components/layout/PageHeading";
@@ -87,7 +87,6 @@ export function BillingList() {
             />
           )}
           filters={<DurationFilter d={d} />}
-          below={d.id === "custom" ? <CustomDates d={d} /> : undefined}
         />
       )}
 

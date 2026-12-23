@@ -62,7 +62,6 @@ export function useDashboardData() {
       recentBills: [...invoices].sort((a, b) => b.number - a.number).slice(0, 5),
       paymentFollowUps: collectNext,
       followUps: sent.slice(0, 3),
-      nextAction: all.find((q) => q.status === "draft") ?? sent[0],
       money: {
         revenue: report.received,
         revenueMonth: report.months[report.months.length - 1]?.received ?? 0,
